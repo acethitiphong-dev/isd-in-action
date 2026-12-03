@@ -15,6 +15,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
+import jakarta.persistence.ManyToOne;
 
 import org.hibernate.validator.constraints.CreditCardNumber;
 
@@ -31,6 +32,9 @@ public class TacoOrder implements Serializable {
   private Long id;
 
   private Date placedAt = new Date();
+
+  @ManyToOne
+  private User user;
 
   @NotBlank(message="Delivery name is required")
   private String deliveryName;
